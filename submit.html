@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a Ripple · 留下一道波纹</title>
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="archive.js" defer></script>
+<script src="signal.js" defer></script>
+<script src="submit.js" defer></script>
+</head>
+<body class="submission-page">
+<main>
+  <nav class="page-nav"><a class="back-link" href="index.html">Back to the ocean · 返回海面</a><button type="button" id="language-toggle" class="language-toggle">中文</button></nav>
+  <h1 data-zh="留下一道波纹">Leave a Ripple</h1>
+  <p data-zh="分享自己的创作，也可以推荐一件让你久久难忘的作品。">Share your own work or recommend something that stayed with you.</p>
+  <form id="submit-ripple">
+    <fieldset>
+      <legend>The creation · 关于作品</legend>
+      <label>Submission type · 投稿类型<select name="kind"><option value="My creation">My work · 我的作品</option><option value="Nomination">Recommendation · 推荐作品</option></select></label>
+      <label>Title · 作品名称<input name="title" maxlength="100" required></label>
+      <label>Creator name or alias · 作者署名<input name="creator" maxlength="80" required></label>
+      <div class="field-pair">
+        <label>Medium · 创作形式<select name="medium" id="medium"></select></label>
+        <label>Original platform · 首发平台<select name="platform">
+          <option value="">Choose a platform · 选择平台（选填）</option><option>小红书 / RedNote</option><option>微博 / Weibo</option><option>Instagram</option><option>哔哩哔哩 / Bilibili</option><option>TikTok</option><option>Other / 其他</option>
+        </select></label>
+      </div>
+      <label>Original work link · 原作链接（选填）<input type="url" name="url" maxlength="500" placeholder="https://"></label>
+      <label>Created or published on · 创作或发布日期（选填）<input type="date" name="date"></label>
+    </fieldset>
+    <fieldset>
+      <legend>The meaning · 关于灵感</legend>
+      <label>The story behind the work · 作品背后的故事<textarea name="story" maxlength="600" rows="4" required></textarea></label>
+      <label>Values or themes · 作品的主题（选填）<input name="values" maxlength="100" placeholder="Trust, affection, friendship · 信任、喜欢、友情"></label>
+      <label>Inspired by · 灵感来自（选填）<select name="inspiredBy" id="inspired-by"><option value="">Choose a ripple · 选择一道波纹</option></select></label>
+    </fieldset>
+    <fieldset class="preview-field">
+      <legend>Your signal · 你的波纹</legend>
+      <canvas id="signal-preview" width="1000" height="280" role="img" aria-label="Preview of your combined signal · 你的合成波形预览"></canvas>
+      <p>Watch your wave change as you fill in your title, medium, and story. · 填写作品名称、创作形式和故事，看着你的波纹渐渐成形。</p>
+    </fieldset>
+    <button class="button" type="submit">Drop your ripple · 让波纹入海</button>
+    <p id="status" role="status"></p>
+    <small>Prototype submissions are saved in this browser. · 此原型的投稿仅保存在当前浏览器。</small>
+  </form>
+</main>
+</body>
+</html>

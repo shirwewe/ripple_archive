@@ -5,40 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripple Archive · 波纹档案馆</title>
 <link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="signal.js" defer></script>
+<script src="archive.js" defer></script>
+<script src="wave-sequence.js" defer></script>
+<script src="ocean.js" defer></script>
+<script src="water-field.js" defer></script>
+<script src="passport.js" defer></script>
 <script src="app.js" defer></script>
 </head>
-<body>
-<header><a class="brand" href="#top"><span lang="zh">波纹档案馆</span><small>RIPPLE ARCHIVE</small></a><nav aria-label="Main"><a href="#archive">Archive · 档案</a><a href="#leave">Leave a ripple · 留下波纹</a></nav></header>
-<main id="top">
-<section class="hero" aria-labelledby="title">
-<div class="intro"><p class="eyebrow">An unofficial archive of 杨博文 fan creations</p>
-<h1 id="title" lang="zh">每一道波纹，<br>都有回声。</h1>
-<p class="translation">Every ripple has an echo.</p>
-<p>Letters, drawings, and projects made by fans. Each creation carries its own signal, and together they make a wave that keeps changing.</p>
-<a class="button" href="#leave">Leave your ripple · 留下你的波纹</a></div>
-<figure>
-<figcaption><strong>Collective signal <span lang="zh">· 集体波形</span></strong><span id="count"></span></figcaption>
-<canvas id="wave" width="700" height="320" role="img" aria-label="Collective waveform"></canvas>
-<div class="views" aria-label="Signal view"><button type="button" id="time" aria-pressed="true">Wave · 波形</button><button type="button" id="spectrum" aria-pressed="false">Spectrum · 频谱</button></div>
-<p id="signal-help">Select an archive entry to trace its ripple through the collective wave.</p>
-</figure>
-</section>
-<section id="archive" class="archive">
-<div class="section-title"><div><p class="eyebrow">THE ARCHIVE</p><h2 lang="zh">波纹档案</h2></div><p>Sample entries · 示例档案</p></div>
-<div id="entries" class="entries"></div>
-</section>
-<section id="leave" class="leave">
-<div><p class="eyebrow">LEAVE YOUR RIPPLE</p><h2 lang="zh">留下你的波纹</h2><p>Share something you made or nominate a creation that stayed with you.</p><p lang="zh">分享你的创作，或推荐一件让你念念不忘的作品。</p><p class="note">Demo entries stay in this browser. · 示例投稿仅保存在本浏览器。</p></div>
-<form id="submit-ripple">
-<label>Contribution · 投稿方式<select name="kind"><option value="My creation">My creation · 我的作品</option><option value="Nomination">Nomination · 推荐作品</option></select></label>
-<label>Title · 作品名称<input name="title" maxlength="100" required></label>
-<label>Creator or pseudonym · 创作者或笔名<input name="creator" maxlength="80" required></label>
-<label>Medium · 创作形式<select name="medium" id="medium"></select></label>
-<label>Original link (optional) · 原作品链接<input type="url" name="url" maxlength="500" placeholder="https://"></label>
-<label>Story · 创作故事<textarea name="story" maxlength="360" rows="3" required></textarea></label>
-<div class="form-actions"><button type="button" id="preview">Preview · 预览</button><button class="button" type="submit">Add to demo · 加入示例档案</button></div>
-<p id="status" role="status"></p>
-</form>
-</section>
-</main><footer>波纹档案馆 · RIPPLE ARCHIVE</footer>
-</body></html>
+<body class="archive-page">
+<main class="ocean" id="ocean" aria-label="Ripple Archive · 波纹档案馆">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <canvas id="water-surface" aria-hidden="true"></canvas>
+  <div id="ripple-markers" aria-label="Archive entries · 作品档案"></div>
+  <header class="ocean-toolbar">
+    <h1 class="brand"><span data-zh="波纹档案馆">Ripple Archive</span></h1>
+    <nav aria-label="Archive · 档案"><a href="explore.html">Explore · 探索</a><a class="button" href="submit.html">Leave a ripple · 留下一道波纹</a><button type="button" id="language-toggle" class="language-toggle">中文</button></nav>
+  </header>
+  <p id="ocean-message" role="status"></p>
+  <button type="button" id="motion-toggle">Pause water motion · 暂停波纹</button>
+</main>
+<dialog id="entry" aria-labelledby="entry-title">
+  <form method="dialog"><button aria-label="Close entry · 关闭档案">×</button></form>
+  <p class="eyebrow" id="entry-medium"></p>
+  <h2 id="entry-title"></h2>
+  <p id="entry-creator"></p>
+  <p id="entry-story"></p>
+  <p id="entry-attribution" class="entry-attribution"></p>
+  <a id="entry-inspiration" hidden></a>
+  <a id="entry-link" hidden>View original work · 查看原作</a>
+  <button type="button" id="replay-ripple">Replay this ripple · 重现波纹</button>
+  <button type="button" id="download-passport">Download Ripple Passport · 下载波纹护照</button>
+  <p id="passport-status" role="status"></p>
+</dialog>
+</body>
+</html>

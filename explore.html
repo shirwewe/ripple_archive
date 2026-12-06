@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collective Signal · 共鸣图谱</title>
+  <link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+  <script src="signal.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="explore.js" defer></script>
+</head>
+<body class="explore-page">
+  <main>
+    <nav class="page-nav" aria-label="Ripple Archive · 波纹档案馆">
+      <a href="index.html">Back to the ocean · 返回海面</a>
+    <button type="button" id="language-toggle" class="language-toggle">中文</button>
+    </nav>
+    <header>
+      <h1 data-zh="共鸣图谱">Collective Signal</h1>
+      <p data-zh="看看每件作品的波形如何汇成一片共鸣。">Explore how individual works combine into a single signal.</p>
+    </header>
+
+    <form class="explore-controls" aria-label="Filter the archive · 筛选作品">
+      <label for="explore-medium">Medium · 创作形式
+        <select id="explore-medium">
+          <option value="">All media · 全部</option>
+        </select>
+      </label>
+      <label for="explore-from">From · 起始日期
+        <input id="explore-from" type="date">
+      </label>
+      <label for="explore-to">Through · 截止日期
+        <input id="explore-to" type="date">
+      </label>
+    </form>
+    <p id="explore-date-error" role="status" hidden>Choose an end date on or after the start date. · 截止日期须等于或晚于起始日期。</p>
+
+    <section class="explore-chart" aria-labelledby="explore-chart-title">
+      <h2 id="explore-chart-title">Signal view · 波形视图</h2>
+      <div role="group" aria-label="Signal view · 波形视图">
+        <button id="view-time" type="button" aria-pressed="true">Waveform · 时域波形</button>
+        <button id="view-spectrum" type="button" aria-pressed="false">Spectrum · 频谱</button>
+      </div>
+      <canvas id="collective-chart" width="800" height="260" aria-hidden="true"></canvas>
+      <p id="explore-scale"></p>
+      <p id="explore-chart-summary" role="status"></p>
+    </section>
+
+    <section class="explore-results" aria-labelledby="explore-results-title">
+      <h2 id="explore-results-title">Works in this signal · 图谱中的作品</h2>
+      <p id="explore-count" role="status"></p>
+      <ul id="explore-works"></ul>
+    </section>
+  </main>
+</body>
+</html>
